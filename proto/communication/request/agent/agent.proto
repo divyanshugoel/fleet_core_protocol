@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+import "common/pose.proto";
+import "common/header.proto";
+
+package agent;
+
+message agent
+{
+  string name = 1;
+  int32 id = 2;
+}
+
+message point
+{
+double x = 1;
+double y = 2;
+double z = 3;
+}
+message pose
+{
+}
+message timeStamp
+{
+  uint32 hh = 1;
+  uint32 mm = 2;
+  uint32 ss = 3;
+}
+message dateStamp
+{
+  uint32 day = 1;
+  uint32 month = 2;
+  uint32 year = 3;
+}
+
+ message path 
+ {
+    string number = 1;
+ }
+
