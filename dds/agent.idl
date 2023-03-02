@@ -3,16 +3,16 @@ module server
    struct SendtoserverFastDDS
    {
       short id;
-      char message[1024];
       float current_x;
       float current_y;
       float current_theta;
-      short action_completed ;
-      short goal_reached ;
-      short robot_type ;
+      short action_completed;
+      short goal_reached;
+      short robot_type;
       short parcel_state ;
       float battery_percent;
-      short auto_mode ;
+      float battery_current;
+      short auto_mode;
       float dist_travelled;
       short estop;
       short error_code;
@@ -20,13 +20,12 @@ module server
    struct RecvfromserverFastDDS
    {
       short id;
-      char message[1024];
-      float target_x ;
-      float target_y ;
-      float target_theta ;
-      short perform_action ;
-      short conveyor_command ;
-      short charger_id;
+      float target_x;
+      float target_y;
+      float target_theta;
+      short perform_action;
+      short conveyor_command;
+	   short charger_id;
    };
 #pragma keylist SendtoserverFastDDS id
 #pragma keylist RecvfromserverFastDDS id
