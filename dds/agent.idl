@@ -11,11 +11,12 @@ module server
       short robot_type;
       short parcel_state ;
       float battery_percent;
-      float battery_current;
       short auto_mode;
       float dist_travelled;
       short estop;
       short error_code;
+      float battery_current;
+      short parcelCurrentState;
    };
    struct RecvfromserverFastDDS
    {
