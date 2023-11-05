@@ -1,40 +1,37 @@
 syntax = "proto3";
 
+import "common/action.proto";
+import "common/battery.proto";
+import "common/payload.proto";
 import "common/pose.proto";
-import "common/header.proto";
 
 package agent;
 
-message agent
-{
-  string name = 1;
-  int32 id = 2;
+message SetStream
+{  
+  int64 timeStamp = 1;
+  int32 robotId = 2;
+  int32 robotHealth = 3;
+  int32 barcodeId = 4;
+  int32 barcodeHealth = 5;
+  pose.pose2d position = 6;
+  pose.vel2d vel = 7;
+
+  bool autoMode = 8;
+  bool eStop = 9;
 }
 
-message point
-{
-double x = 1;
-double y = 2;
-double z = 3;
-}
-message pose
-{
-}
-message timeStamp
-{
-  uint32 hh = 1;
-  uint32 mm = 2;
-  uint32 ss = 3;
-}
-message dateStamp
-{
-  uint32 day = 1;
-  uint32 month = 2;
-  uint32 year = 3;
-}
+message GetStream
+{  
+  int64 timeStamp = 1;
+  int32 robotId = 2;
+  int32 robotHealth = 3;
+  int32 barcodeId = 4;
+  int32 barcodeHealth = 5;
+  pose.pose2d position = 6;
+  pose.vel2d vel = 7;
 
- message path 
- {
-    string number = 1;
- }
+  bool autoMode = 8;
+  bool eStop = 9;
+}
 

@@ -2,23 +2,36 @@ syntax = "proto3";
 
 package pose;
 
-message positionMessage
+message position
 {
-  double x = 1;
-  double y = 2;
-  double z = 3;
+  float x = 1;
+  float y = 2;
+  float z = 3;
 }
 
-message orientationMessage
+message orientation
 {
-  double x = 1;
-  double y = 2;
-  double z = 3;
-  double w = 4;
+  float x = 1;
+  float y = 2;
+  float z = 3;
+  float w = 4;
 }
 
-message poseMessage 
+message pose3d
 {
-  positionMessage pos = 1;
-  orientationMessage ort = 2;
+  position pos = 1;
+  orientation ort = 2;
+}
+
+message pose2d
+{
+  float x = 1;
+  float y = 2;
+  float yaw = 3;
+}
+
+message vel2d
+{
+  float linear = 1;
+  float angular = 2;
 }

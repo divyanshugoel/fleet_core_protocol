@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package action;
+
+message actionCommand
+{
+  int32 performAction = 1;
+  float payloadHeight = 2;
+  int32 payloadAction = 3;
+}

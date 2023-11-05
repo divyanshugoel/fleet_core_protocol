@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package battery;
+
+message state
+{
+  float percent = 1;
+  float current = 2;
+  float voltage = 3;
+}
+
