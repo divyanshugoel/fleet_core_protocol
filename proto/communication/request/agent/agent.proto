@@ -1,37 +1,47 @@
 syntax = "proto3";
 
-import "common/action.proto";
 import "common/battery.proto";
 import "common/payload.proto";
 import "common/pose.proto";
+import "common/limits.proto";
 
 package agent;
 
-message SetStream
+message FmsToRobot
 {  
+  // Header portion.
   int64 timeStamp = 1;
-  int32 robotId = 2;
-  int32 robotHealth = 3;
-  int32 barcodeId = 4;
-  int32 barcodeHealth = 5;
-  pose.pose2d position = 6;
-  pose.vel2d vel = 7;
-
-  bool autoMode = 8;
-  bool eStop = 9;
+  // Both hard and soft stop. (16 bits shifted.)
+  int32 stop = 2;
+  repeated pose.pose2d target = 3;
+  repeated payload.actionCommand action = 4;
+  repeated limits.maxLimits limits = 5;
+  string taskId = 6;
 }
 
-message GetStream
+message RobotToFms
 {  
+  // Header portion.
   int64 timeStamp = 1;
   int32 robotId = 2;
-  int32 robotHealth = 3;
-  int32 barcodeId = 4;
-  int32 barcodeHealth = 5;
-  pose.pose2d position = 6;
-  pose.vel2d vel = 7;
+  bool robotHealth = 3;
 
-  bool autoMode = 8;
-  bool eStop = 9;
+  // Pose feedback.
+  pose.pose2d position = 4;
+  pose.vel2d vel = 5;
+  // Payload feedback.
+  repeated payload.payloadSensor payloadState = 6;
+
+  // Battery state feedback.
+  battery.state batteryState = 7;
+
+  // Flags
+  // This has autoMode and eStop in it.
+  int32 robotMode = 8;
+  int32 errorCode = 9;
+  bool goalReached = 10;
+  repeated float safetyZone = 11;
+  
+
 }
 

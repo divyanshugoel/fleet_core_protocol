@@ -2,9 +2,16 @@ syntax = "proto3";
 
 package payload;
 
-message payload
+message actionCommand
 {
-  float performAction = 1;
-  float y = 2;
-  float z = 3;
+  int32 performAction = 1;
+  int32 payloadAction = 2;
+  float payloadHeight = 3;
+}
+
+message payloadSensor
+{
+  int32 payloadSensor = 1;
+  bool payloadActionCompleted = 2;
+  float payloadPose = 3;
 }

@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package limits;
+
+message maxLimits
+{
+  float speedLinear = 1;
+  float speedAngular = 2;
+  float accel = 3;
+  float deaccel = 4;
+}
