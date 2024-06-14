@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+import "common/path.proto";
+
+package pycr;
+
+// Call fms service definition
+service pyConflictResolver {
+    // Sends a plan request
+    rpc getReservation (shortestPaths) returns (numReservedNodes) {}
+}
+
+message shortestPaths {
+    repeated path.nodeNames agentPaths = 1;
+    repeated int32 numReservation = 2;
+    repeated int32 id = 3;
+    repeated bool replanned = 4;
+}
+
+message numReservedNodes {
+    repeated int32 numReservation = 1;
+    repeated int32 id = 2;
+}
+
