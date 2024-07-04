@@ -12,11 +12,13 @@ service pyTaskAllocator {
 message taskList {
     repeated task.taskInfo taskRequestList = 1;
     repeated task.taskInfo pendingTaskList = 2;
+    repeated task.taskInfo currentTaskList = 3;
 }
 
 message allocatorResponse {
     repeated bool requestResponseAvailable = 1;
     repeated int32 correspondingTaskStatus = 2;
     repeated int32 correspondingTaskIndex = 3;
-    repeated string rejectReason = 4;
+    repeated string statusReason = 4;
+    repeated int32 currentTaskAction = 5;
 }
