@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 import "common/path.proto";
-
+import "common/deadlock.proto";
 package pycr;
 
 // Call fms service definition
@@ -20,5 +20,6 @@ message shortestPaths {
 message numReservedNodes {
     repeated int32 numReservation = 1;
     repeated int32 id = 2;
+    repeated deadlock.agentPair deadlockPairs = 3;
 }
 

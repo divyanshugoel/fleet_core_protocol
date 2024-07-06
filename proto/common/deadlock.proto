@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package deadlock;
+
+message agentPair
+{
+    int32 agentA = 1;
+    int32 agentB = 2;
+    string subTaskA = 3;
+    string subTaskB = 4;
+}
+
