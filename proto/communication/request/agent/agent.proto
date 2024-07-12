@@ -38,7 +38,7 @@ message RobotToFms
   // Flags
   // This has autoMode and eStop in it.
   int32 robotMode = 8;
-  int32 errorCode = 9;
+  string errorCode = 9;
   bool goalReached = 10;
   repeated float safetyZone = 11;
   

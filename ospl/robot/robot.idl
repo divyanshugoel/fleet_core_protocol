@@ -15,7 +15,7 @@ module server
       short auto_mode ;
       float dist_travelled;
       short estop;
-      short error_code;	
+      string error_code;	
    };
    struct Recvfromserver
    {

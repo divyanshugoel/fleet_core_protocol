@@ -14,9 +14,9 @@ module server
       short auto_mode;
       float dist_travelled;
       short estop;
-      short error_code;
+      string error_code;
       float battery_current;
-      short parcelCurrentState;
+      short current_state;
    };
    struct RecvfromserverFastDDS
    {
