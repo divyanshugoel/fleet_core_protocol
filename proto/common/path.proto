@@ -5,4 +5,5 @@ package path;
 message nodeNames
 {
   repeated string name = 1;
+  repeated float yaw = 2;
 }
