@@ -11,15 +11,17 @@ service pyConflictResolver {
 }
 
 message shortestPaths {
-    repeated path.nodeNames agentPaths = 1;
-    repeated int32 numReservation = 2;
-    repeated int32 id = 3;
-    repeated bool replanned = 4;
+    repeated path.nodeNames agentPaths = 1;     // Agent path node's name
+    repeated int32 numReservation = 2;          // In terms of edges
+    repeated int32 maxReservation = 5;          // In terms of edges
+    repeated int32 id = 3;                      // Agent ID
+    repeated bool replanned = 4;                // If a new path has been generated
+    repeated int32 currentYaw = 6;               // Yaw of the agent in degrees
 }
 
 message numReservedNodes {
-    repeated int32 numReservation = 1;
-    repeated int32 id = 2;
+    repeated int32 numReservation = 1;          // In terms of edges
+    repeated int32 id = 2;                      // Agent ID
     repeated deadlock.agentPair deadlockPairs = 3;
 }
 
