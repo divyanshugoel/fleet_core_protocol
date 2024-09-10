@@ -7,21 +7,22 @@ package pycr;
 // Call fms service definition
 service pyConflictResolver {
     // Sends a plan request
-    rpc getReservation (shortestPaths) returns (numReservedNodes) {}
+    rpc getReservation (reservationInfo) returns (numReservedNodes) {}
 }
 
-message shortestPaths {
-    repeated path.nodeNames agentPaths = 1;     // Agent path node's name
-    repeated int32 numReservation = 2;          // In terms of edges
-    repeated int32 maxReservation = 5;          // In terms of edges
-    repeated int32 id = 3;                      // Agent ID
-    repeated bool replanned = 4;                // If a new path has been generated
-    repeated int32 currentYaw = 6;               // Yaw of the agent in degrees
+message reservationInfo {
+    repeated path.nodeNames agentPaths = 1;                 // Agent path node's name
+    repeated int32 minReservation = 2;                      // In terms of nodes
+    repeated int32 maxReservation = 3;                      // In terms of nodes
+    repeated int32 id = 4;                                  // ID of each agent
+    repeated float currentYaw = 5;                          // Yaw of the agent in degrees
+    repeated path.orientationPath agentOrientations = 6;    // Agent's orientation at each node of the path
+    repeated string agentType = 7;                          // Type of each agent              
 }
 
 message numReservedNodes {
-    repeated int32 numReservation = 1;          // In terms of edges
-    repeated int32 id = 2;                      // Agent ID
-    repeated deadlock.agentPair deadlockPairs = 3;
+    repeated int32 numReservation = 1;                      // In terms of nodes
+    repeated int32 id = 2;                                  // Agent ID
+    repeated deadlock.agentPair deadlockPairs = 3;          // Deadlock pairs provided with alternate goals
 }
 

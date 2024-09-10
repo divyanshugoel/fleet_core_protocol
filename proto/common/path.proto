@@ -1,9 +1,14 @@
 syntax = "proto3";
+import "common/node.proto";
 
 package path;
 
 message nodeNames
 {
   repeated string name = 1;
-  repeated float yaw = 2;
+}
+
+message orientationPath
+{
+  repeated node.orientation nodeYaws = 1;
 }
