@@ -17,11 +17,13 @@ message reservationInfo {
     repeated int32 id = 4;                                  // ID of each agent
     repeated float currentYaw = 5;                          // Yaw of the agent in degrees
     repeated path.orientationPath agentOrientations = 6;    // Agent's orientation at each node of the path
-    repeated string agentType = 7;                          // Type of each agent              
+    repeated string agentType = 7;                          // Type of each agent       
+    repeated bool useExtendedSafetyAtEnd = 8;                  // Use extended safety at the last node       
 }
 
 message numReservedNodes {
     repeated int32 numReservation = 1;                      // In terms of nodes
+    repeated string startNodeNames = 4;                      // First node of the reserved path
     repeated int32 id = 2;                                  // Agent ID
     repeated deadlock.agentPair deadlockPairs = 3;          // Deadlock pairs provided with alternate goals
 }
