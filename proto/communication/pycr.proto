@@ -1,6 +1,7 @@
 syntax = "proto3";
 
 import "common/path.proto";
+import "common/globalpath.proto";
 import "common/deadlock.proto";
 package pycr;
 
@@ -12,6 +13,7 @@ service pyConflictResolver {
 
 message reservationInfo {
     repeated path.nodeNames agentPaths = 1;                 // Agent path node's name
+    repeated globalpath.nodeNames agentGlobalPaths = 9;
     repeated int32 minReservation = 2;                      // In terms of nodes
     repeated int32 maxReservation = 3;                      // In terms of nodes
     repeated int32 id = 4;                                  // ID of each agent
