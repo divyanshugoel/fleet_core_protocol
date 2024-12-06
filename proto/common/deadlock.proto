@@ -2,11 +2,8 @@ syntax = "proto3";
 
 package deadlock;
 
-message agentPair
+message agentsInDeadlock
 {
-    int32 agentA = 1;
-    int32 agentB = 2;
-    string subTaskA = 3;
-    string subTaskB = 4;
+    repeated int32 agents = 1;  // Agents involved in a deadlock
 }
 
