@@ -13,7 +13,7 @@ service pyConflictResolver {
 
 message reservationInfo {
     repeated path.nodeNames agentPaths = 1;                 // Agent path node's name
-    repeated globalpath.nodeNames agentGlobalPaths = 9;
+    repeated globalpath.nodeNames agentGlobalPaths = 9;     // Agent global path's nodes' names
     repeated int32 minReservation = 2;                      // In terms of nodes
     repeated int32 maxReservation = 3;                      // In terms of nodes
     repeated int32 id = 4;                                  // ID of each agent
@@ -27,6 +27,6 @@ message numReservedNodes {
     repeated int32 numReservation = 1;                      // In terms of nodes
     repeated string startNodeNames = 4;                      // First node of the reserved path
     repeated int32 id = 2;                                  // Agent ID
-    repeated deadlock.agentPair deadlockPairs = 3;          // Deadlock pairs provided with alternate goals
+    repeated deadlock.agentsInDeadlock deadlocks = 3;          // Deadlocks
 }
 

@@ -5,5 +5,5 @@ package globalpath;
 
 message nodeNames
 {
-  repeated string name = 1;
+    repeated string name = 1;
 }
